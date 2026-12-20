@@ -5,6 +5,10 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+// Laravel 8 dependencies emit PHP 8.4 deprecation notices during bootstrap.
+// Keep other warnings and errors visible while avoiding noisy legacy notices.
+error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
+
 /*
 |--------------------------------------------------------------------------
 | Check If The Application Is Under Maintenance
