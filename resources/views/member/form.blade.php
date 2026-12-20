@@ -284,9 +284,30 @@
                 'id' => (int) $child->id,
                 'rfid' => (string) ($child->rfid ?? ''),
                 'nama' => (string) ($child->nama ?? ''),
-                'tanggal_lahir' => $child->tgl_lahir ? \Carbon\Carbon::parse($child->tgl_lahir)->format('Y-m-d') : '',
+                'tanggal_lahir' => $child->tgl_lahir ? \\Carbon\\Carbon::parse($child->tgl_lahir)->format('Y-m-d') : '',
             ];
         })->toArray();
+
+        // Keep submitted group-member values when validation redirects back.
+        $oldRfidGroup = old('rfid_group');
+        $oldNameGroup = old('name_group');
+        $oldBirthGroup = old('tanggal_lahir_group');
+
+        if (is_array($oldRfidGroup) || is_array($oldNameGroup) || is_array($oldBirthGroup)) {
+            $oldRfidGroup = is_array($oldRfidGroup) ? $oldRfidGroup : [];
+            $oldNameGroup = is_array($oldNameGroup) ? $oldNameGroup : [];
+            $oldBirthGroup = is_array($oldBirthGroup) ? $oldBirthGroup : [];
+            $rowCount = max(count($oldRfidGroup), count($oldNameGroup), count($oldBirthGroup));
+
+            for ($i = 0; $i < $rowCount; $i++) {
+                $existingGroupMembers[$i] = [
+                    'id' => $existingGroupMembers[$i]['id'] ?? null,
+                    'rfid' => (string) ($oldRfidGroup[$i] ?? ''),
+                    'nama' => (string) ($oldNameGroup[$i] ?? ''),
+                    'tanggal_lahir' => (string) ($oldBirthGroup[$i] ?? ''),
+                ];
+            }
+        }
     }
 @endphp
 
