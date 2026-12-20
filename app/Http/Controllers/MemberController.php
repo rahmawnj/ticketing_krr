@@ -291,7 +291,7 @@ public function store(CreateMemberRequest $request)
                         'alamat' => $member->alamat,
                         'no_ktp' => $member->no_ktp,
                         'no_hp' => $member->no_hp,
-                        'tgl_lahir' => $member->tgl_lahir,
+                        'tgl_lahir' => $request->tanggal_lahir_group[$key],
                         'jenis_kelamin' => $member->jenis_kelamin,
 
                         'membership_id' => $member->membership_id,
