@@ -36,7 +36,7 @@
             <div class="form-group row mb-3">
                 <div class="col-md-4">
                     <label for="membership" class="form-label"><sup class="text-danger">*</sup>Jenis Member</label>
-                    <select name="membership" id="membership" class="form-control" {{ $member->id != 0 && $member->membership_id != 0 ? 'disabled' : '' }}>
+                    <select name="membership" id="membership" class="form-control" {{ $member->id != 0 && $member->membership_id != 0 ? 'disabled' : 'required' }}>
                         <option value="" {{ (old('membership') ?? $member->membership_id) ? '' : 'selected' }}>-- Pilih Jenis Member --</option>
                         @foreach ($memberships as $membership)
                         {{-- MENAMBAH DATA-ATTRIBUTES UNTUK PPN --}}
@@ -71,7 +71,7 @@
             <div class="form-group row mb-3">
                 <div class="col-md-6 col-lg-3">
                     <label for="metode" class="form-label"><sup class="text-danger">*</sup>Metode Pembayaran</label>
-                    <select name="metode" id="metode" class="form-control">
+                    <select name="metode" id="metode" class="form-control" required>
                         <option value="">-- Pilih Metode --</option>
                         @foreach(\App\Support\PaymentMethod::options() as $methodValue => $methodLabel)
                         <option value="{{ $methodValue }}" {{ old('metode') == $methodValue ? 'selected' : '' }}>{{ $methodLabel }}</option>
@@ -155,7 +155,7 @@
                 <div class="col-md-4">
                     <div class="form-group mb-3">
                         <label for="nama" class="form-label"><sup class="text-danger">*</sup>Nama</label>
-                        <input type="text" name="nama" id="nama" class="form-control" value="{{ old('nama', $member->nama) }}" placeholder="John Doe">
+                        <input type="text" name="nama" id="nama" class="form-control" required value="{{ old('nama', $member->nama) }}" placeholder="John Doe">
 
                         @error('nama')
                         <small class="text-danger">{{ $message }}</small>
@@ -178,7 +178,7 @@
             <div class="form-group row mb-3">
                 <div class="col-md-4">
                     <label for="no_hp" class="form-label"><sup class="text-danger">*</sup>No Hp</label>
-                    <input type="number" name="no_hp" id="no_hp" class="form-control" value="{{ old('no_hp', $member->no_hp) }}" placeholder="08xxxxx">
+                    <input type="number" name="no_hp" id="no_hp" class="form-control" required value="{{ old('no_hp', $member->no_hp) }}" placeholder="08xxxxx">
 
                     @error('no_hp')
                     <small class="text-danger">{{ $message }}</small>
@@ -187,7 +187,7 @@
 
                 <div class="col-md-4">
                     <label for="tanggal_lahir" class="form-label"><sup class="text-danger">*</sup>Tanggal Lahir</label>
-                    <input type="date" name="tanggal_lahir" id="tanggal_lahir" class="form-control" value="{{ old('tanggal_lahir', $member->tgl_lahir) }}">
+                    <input type="date" name="tanggal_lahir" id="tanggal_lahir" class="form-control" required value="{{ old('tanggal_lahir', $member->tgl_lahir) }}">
 
                     @error('tanggal_lahir')
                     <small class="text-danger">{{ $message }}</small>
@@ -196,7 +196,7 @@
 
                 <div class="col-md-4">
                     <label for="jenis_kelamin" class="form-label"><sup class="text-danger">*</sup>Jenis Kelamin</label>
-                    <select name="jenis_kelamin" id="jenis_kelamin" class="form-control">
+                    <select name="jenis_kelamin" id="jenis_kelamin" class="form-control" required>
                         <option value="L" {{ old('jenis_kelamin', $member->jenis_kelamin) == 'L' ? 'selected' : '' }}>Laki-Laki</option>
                         <option value="P" {{ old('jenis_kelamin', $member->jenis_kelamin) == 'P' ? 'selected' : '' }}>Perempuan</option>
                     </select>
@@ -209,7 +209,7 @@
 
             <div class="form-group mb-3">
                 <label for="alamat" class="form-label"><sup class="text-danger">*</sup>Alamat</label>
-                <textarea name="alamat" id="alamat" cols="30" rows="3" class="form-control" placeholder="Jakarta">{{ old('alamat', $member->alamat) }}</textarea>
+                <textarea name="alamat" id="alamat" cols="30" rows="3" class="form-control" required placeholder="Jakarta">{{ old('alamat', $member->alamat) }}</textarea>
 
                 @error('alamat')
                 <small class="text-danger">{{ $message }}</small>
@@ -284,7 +284,7 @@
                 'id' => (int) $child->id,
                 'rfid' => (string) ($child->rfid ?? ''),
                 'nama' => (string) ($child->nama ?? ''),
-                'tanggal_lahir' => $child->tgl_lahir ? \\Carbon\\Carbon::parse($child->tgl_lahir)->format('Y-m-d') : '',
+                'tanggal_lahir' => $child->tgl_lahir ? \Carbon\Carbon::parse($child->tgl_lahir)->format('Y-m-d') : '',
             ];
         })->toArray();
 
@@ -470,7 +470,7 @@
                         </div>
                         <div class="col-md-3">
                             <label for="nama_${i}" class="form-label">Nama Anggota</label>
-                            <input type="text" name="name_group[]" id="nama_${i}" class="form-control" placeholder="John Doe" value="${namaValue}">
+                            <input type="text" name="name_group[]" id="nama_${i}" class="form-control" required placeholder="John Doe" value="${namaValue}">
                         </div>
                         <div class="col-md-3">
                             <label for="tanggal_lahir_${i}" class="form-label">Tanggal Lahir Anggota</label>
