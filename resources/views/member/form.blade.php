@@ -470,7 +470,7 @@
                         </div>
                         <div class="col-md-3">
                             <label for="nama_${i}" class="form-label">Nama Anggota</label>
-                            <input type="text" name="name_group[]" id="nama_${i}" class="form-control" required placeholder="John Doe" value="${namaValue}">
+                            <input type="text" name="name_group[]" id="nama_${i}" class="form-control" placeholder="John Doe" value="${namaValue}">
                         </div>
                         <div class="col-md-3">
                             <label for="tanggal_lahir_${i}" class="form-label">Tanggal Lahir Anggota</label>
