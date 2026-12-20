@@ -469,12 +469,12 @@
                             <input type="text" name="rfid_group[]" id="rfid_${i}" class="form-control" placeholder="0192029300" value="${rfidValue}">
                         </div>
                         <div class="col-md-3">
-                            <label for="nama_${i}" class="form-label">Nama Anggota</label>
-                            <input type="text" name="name_group[]" id="nama_${i}" class="form-control" placeholder="John Doe" value="${namaValue}">
+                            <label for="nama_${i}" class="form-label"><sup class="text-danger">*</sup>Nama Anggota</label>
+                            <input type="text" name="name_group[]" id="nama_${i}" class="form-control" placeholder="John Doe" value="${namaValue}" required>
                         </div>
                         <div class="col-md-3">
-                            <label for="tanggal_lahir_${i}" class="form-label">Tanggal Lahir Anggota</label>
-                            <input type="date" name="tanggal_lahir_group[]" id="tanggal_lahir_${i}" class="form-control" value="${tanggalValue}">
+                            <label for="tanggal_lahir_${i}" class="form-label"><sup class="text-danger">*</sup>Tanggal Lahir Anggota</label>
+                            <input type="date" name="tanggal_lahir_group[]" id="tanggal_lahir_${i}" class="form-control" value="${tanggalValue}" required>
                         </div>
                         <div class="col-md-3">
                             <label for="image_profile_${i}" class="form-label">Foto Anggota</label>
