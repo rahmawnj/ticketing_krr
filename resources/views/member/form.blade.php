@@ -454,7 +454,7 @@
                 $(".form-group.member-group").remove();
 
                 var groupMembers = Array.isArray(EXISTING_GROUP_MEMBERS) ? EXISTING_GROUP_MEMBERS : [];
-                var totalRows = Math.max(groupMembers.length, Math.max((max_person || 1) - 1, 0));
+                var totalRows = Math.max((max_person || 1) - 1, 0);
 
                 for (var i = 0; i < totalRows; i++) {
                     var memberRow = groupMembers[i] || {};
