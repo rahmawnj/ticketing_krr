@@ -41,9 +41,9 @@ class CreateMemberRequest extends FormRequest
             'image_group' => 'nullable|array',
 
             'rfid_group.*' => 'nullable|string|unique:members,rfid',
-            'name_group.*' => 'required_with:rfid_group.*,no_hp_group.*,tanggal_lahir_group.*,image_group.*|nullable|string|max:255',
+            'name_group.*' => 'required|string|max:255',
             'no_hp_group.*' => 'nullable|numeric',
-            'tanggal_lahir_group.*' => 'nullable|date',
+            'tanggal_lahir_group.*' => 'required|date',
             'image_group.*' => 'required_with:rfid_group.*,name_group.*,no_hp_group.*,tanggal_lahir_group.*|nullable|mimes:png,jpg,jpeg',
         ];
     }
