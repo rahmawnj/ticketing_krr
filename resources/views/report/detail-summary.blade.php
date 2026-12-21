@@ -46,14 +46,14 @@
 
     <div class="panel-body">
         <form action="" method="get" class="row mb-3">
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <label for="daterange">Tanggal</label>
                 <input type="text" name="daterange" id="daterange" class="form-control"
                     value="{{ request('daterange') ?: \Carbon\Carbon::parse($from)->format('m/d/Y') . ' - ' . \Carbon\Carbon::parse($to)->format('m/d/Y') }}">
                 <input type="hidden" name="from" id="from" value="{{ $from }}">
                 <input type="hidden" name="to" id="to" value="{{ $to }}">
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <label for="kasir">Admin/Kasir</label>
                 <select name="kasir" id="kasir" class="form-control">
                     <option value="all" {{ ($kasir ?? 'all') === 'all' ? 'selected' : '' }}>All</option>
@@ -62,9 +62,19 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-4 d-flex align-items-end">
+            @if($scopeMeta['key'] === 'member')
+                <div class="col-md-3">
+                    <label for="admin_fee">Biaya Admin</label>
+                    <select name="admin_fee" id="admin_fee" class="form-control">
+                        <option value="all" {{ ($adminFeeFilter ?? 'all') === 'all' ? 'selected' : '' }}>Semua</option>
+                        <option value="with" {{ ($adminFeeFilter ?? 'all') === 'with' ? 'selected' : '' }}>Ada Biaya Admin</option>
+                        <option value="without" {{ ($adminFeeFilter ?? 'all') === 'without' ? 'selected' : '' }}>Tanpa Biaya Admin</option>
+                    </select>
+                </div>
+            @endif
+            <div class="col-md-3 d-flex align-items-end">
                 <button type="submit" class="btn btn-primary me-2">Submit</button>
-                <a href="{{ route('reports.detail.export', ['scope' => $scopeMeta['key'], 'from' => $from, 'to' => $to, 'kasir' => $kasir]) }}" class="btn btn-success">
+                <a href="{{ route('reports.detail.export', ['scope' => $scopeMeta['key'], 'from' => $from, 'to' => $to, 'kasir' => $kasir, 'admin_fee' => $adminFeeFilter ?? 'all']) }}" class="btn btn-success">
                     <i class="fas fa-file-excel me-1"></i>Download
                 </a>
             </div>
