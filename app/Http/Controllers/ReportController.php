@@ -296,7 +296,7 @@ class ReportController extends Controller
         $footer['admin_fee'] += $adminFee;
     }
 
-    private function buildDetailReportData(string $scope, string $from, string $to, string $kasir = 'all'): array
+    private function buildDetailReportData(string $scope, string $from, string $to, string $kasir = 'all', string $adminFeeFilter = 'all'): array
     {
         $start = Carbon::parse($from, 'Asia/Jakarta')->startOfDay();
         $end = Carbon::parse($to, 'Asia/Jakarta')->endOfDay();
@@ -319,6 +319,13 @@ class ReportController extends Controller
 
             if ($kasir !== 'all' && $kasir !== '') {
                 $query->where('user_id', $kasir);
+            }
+            if ($adminFeeFilter === 'with') {
+                $query->where('admin_fee', '>', 0);
+            } elseif ($adminFeeFilter === 'without') {
+                $query->where(function ($feeQuery) {
+                    $feeQuery->whereNull('admin_fee')->orWhere('admin_fee', '<=', 0);
+                });
             }
 
             $transactions = $query->orderBy('created_at')->orderBy('id')->get();
@@ -545,7 +552,8 @@ class ReportController extends Controller
         $scopeMeta = $this->resolveDetailReportScope($scope);
         [$from, $to] = $this->resolveReportDateRange($request);
         $kasir = (string) $request->input('kasir', 'all');
-        $reportData = $this->buildDetailReportData($scope, $from, $to, $kasir);
+        $adminFeeFilter = $scope === 'member' ? (string) $request->input('admin_fee', 'all') : 'all';
+        $reportData = $this->buildDetailReportData($scope, $from, $to, $kasir, $adminFeeFilter);
         $dateLabel = Carbon::parse($from)->format('d/m/Y') . ' s.d ' . Carbon::parse($to)->format('d/m/Y');
         $title = $scopeMeta['title'] . ' ' . $dateLabel;
         $breadcrumbs = ['Master', $scopeMeta['breadcrumb']];
