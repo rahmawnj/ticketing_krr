@@ -566,6 +566,7 @@ class ReportController extends Controller
             'from' => $from,
             'to' => $to,
             'kasir' => $kasir,
+            'adminFeeFilter' => $adminFeeFilter,
             'users' => $users,
             'scopeMeta' => $scopeMeta,
             'reportHeading' => $reportHeading,
@@ -581,7 +582,8 @@ class ReportController extends Controller
         $scopeMeta = $this->resolveDetailReportScope($scope);
         [$from, $to] = $this->resolveReportDateRange($request);
         $kasir = (string) $request->input('kasir', 'all');
-        $reportData = $this->buildDetailReportData($scope, $from, $to, $kasir);
+        $adminFeeFilter = $scope === 'member' ? (string) $request->input('admin_fee', 'all') : 'all';
+        $reportData = $this->buildDetailReportData($scope, $from, $to, $kasir, $adminFeeFilter);
         $reportHeading = $this->resolveReportHeading();
 
         return Excel::download(
