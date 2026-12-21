@@ -68,7 +68,7 @@
                     <select name="admin_type" id="admin_type" class="form-control">
                         <option value="all" {{ ($adminTypeFilter ?? 'all') === 'all' ? 'selected' : '' }}>Semua Jenis Admin</option>
                         @foreach($adminFeeOptions as $adminOption)
-                            <option value="{{ $adminOption->id }}" {{ (string) ($adminTypeFilter ?? 'all') === (string) $adminOption->id ? 'selected' : '' }}>
+                            <option value="{{ $adminOption->admin_fee }}" {{ (string) ($adminTypeFilter ?? 'all') === (string) $adminOption->admin_fee ? 'selected' : '' }}>
                                 {{ $adminOption->admin_type }} (Rp {{ number_format((float) $adminOption->admin_fee, 0, ',', '.') }})
                             </option>
                         @endforeach
