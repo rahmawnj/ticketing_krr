@@ -1491,6 +1491,7 @@ public function processBulkRenew(Request $request)
             'discount' => 0,
             'ppn' => $totalPpnAmount,
             'admin_fee' => $adminFee,
+            'admin_fee_master_id' => $resolvedAdminFee['admin_fee_master_id'],
             'bayar' => $baseMembershipPrice,
             'status' => 'open',
             'is_active' => 1,
