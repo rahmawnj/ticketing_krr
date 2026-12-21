@@ -322,7 +322,7 @@ class ReportController extends Controller
                 $query->where('user_id', $kasir);
             }
             if ($adminTypeFilter !== 'all' && $adminTypeFilter !== '') {
-                $query->where('admin_fee_master_id', (int) $adminTypeFilter);
+                $query->where('admin_fee', (float) $adminTypeFilter);
             }
 
             $transactions = $query->orderBy('created_at')->orderBy('id')->get();
@@ -580,8 +580,8 @@ class ReportController extends Controller
         $scopeMeta = $this->resolveDetailReportScope($scope);
         [$from, $to] = $this->resolveReportDateRange($request);
         $kasir = (string) $request->input('kasir', 'all');
-        $adminFeeFilter = $scope === 'member' ? (string) $request->input('admin_fee', 'all') : 'all';
-        $reportData = $this->buildDetailReportData($scope, $from, $to, $kasir, $adminFeeFilter);
+        $adminTypeFilter = $scope === 'member' ? (string) $request->input('admin_type', 'all') : 'all';
+        $reportData = $this->buildDetailReportData($scope, $from, $to, $kasir, $adminTypeFilter);
         $reportHeading = $this->resolveReportHeading();
 
         return Excel::download(
