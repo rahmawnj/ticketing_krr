@@ -64,17 +64,20 @@
             </div>
             @if($scopeMeta['key'] === 'member')
                 <div class="col-md-3">
-                    <label for="admin_fee">Biaya Admin</label>
-                    <select name="admin_fee" id="admin_fee" class="form-control">
-                        <option value="all" {{ ($adminFeeFilter ?? 'all') === 'all' ? 'selected' : '' }}>Semua</option>
-                        <option value="with" {{ ($adminFeeFilter ?? 'all') === 'with' ? 'selected' : '' }}>Ada Biaya Admin</option>
-                        <option value="without" {{ ($adminFeeFilter ?? 'all') === 'without' ? 'selected' : '' }}>Tanpa Biaya Admin</option>
+                    <label for="admin_type">Jenis Admin</label>
+                    <select name="admin_type" id="admin_type" class="form-control">
+                        <option value="all" {{ ($adminTypeFilter ?? 'all') === 'all' ? 'selected' : '' }}>Semua Jenis Admin</option>
+                        @foreach($adminFeeOptions as $adminOption)
+                            <option value="{{ $adminOption->id }}" {{ (string) ($adminTypeFilter ?? 'all') === (string) $adminOption->id ? 'selected' : '' }}>
+                                {{ $adminOption->admin_type }} (Rp {{ number_format((float) $adminOption->admin_fee, 0, ',', '.') }})
+                            </option>
+                        @endforeach
                     </select>
                 </div>
             @endif
             <div class="col-md-3 d-flex align-items-end">
                 <button type="submit" class="btn btn-primary me-2">Submit</button>
-                <a href="{{ route('reports.detail.export', ['scope' => $scopeMeta['key'], 'from' => $from, 'to' => $to, 'kasir' => $kasir, 'admin_fee' => $adminFeeFilter ?? 'all']) }}" class="btn btn-success">
+                <a href="{{ route('reports.detail.export', ['scope' => $scopeMeta['key'], 'from' => $from, 'to' => $to, 'kasir' => $kasir, 'admin_type' => $adminTypeFilter ?? 'all']) }}" class="btn btn-success">
                     <i class="fas fa-file-excel me-1"></i>Download
                 </a>
             </div>
