@@ -68,6 +68,7 @@
                 </div>
             </div>
 
+            @if($method === 'POST')
             <div class="form-group row mb-3">
                 <div class="col-md-6 col-lg-3">
                     <label for="metode" class="form-label"><sup class="text-danger">*</sup>Metode Pembayaran</label>
@@ -141,6 +142,8 @@
                     @enderror
                 </div>
             </div>
+
+            @endif
 
             <div class="form-group row mb-3">
                 <div class="col-md-4">
