@@ -322,7 +322,7 @@ class ReportController extends Controller
                 $query->where('user_id', $kasir);
             }
             if ($adminTypeFilter !== 'all' && $adminTypeFilter !== '') {
-                $query->where('admin_fee', (float) $adminTypeFilter);
+                $query->where('admin_fee_master_id', (int) $adminTypeFilter);
             }
 
             $transactions = $query->orderBy('created_at')->orderBy('id')->get();
